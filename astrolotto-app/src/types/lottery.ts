@@ -1,4 +1,4 @@
-export type LotteryType = 'euromillones' | 'primitiva' | 'medellin' | 'nacional';
+export type LotteryType = 'euromillones' | 'primitiva' | 'medellin' | 'nacional' | 'powerball' | 'megamillions';
 
 export interface LotteryConfig {
   id: LotteryType;
@@ -10,36 +10,38 @@ export interface LotteryConfig {
   drawDays: string[];
   nextDrawText: string;
   mainNumbersCount: number;
-  mainRange: [number, number]; // e.g. [1, 50]
-  extraType: 'stars' | 'reintegro' | 'serie';
+  mainRange: [number, number];
+  extraType: 'stars' | 'reintegro' | 'serie' | 'powerball' | 'megaball';
   extraLabel: string;
-  extraRange: [number, number]; // e.g. [1, 12] or [0, 9] or [0, 999]
+  extraRange: [number, number];
   extraCount: number;
-  formatSerie?: boolean; // If true, formatted as 000-999
-  formatMainAsDigits?: boolean; // For Medellin (4 digits) & Nacional (5 digits)
+  formatSerie?: boolean;
+  formatMainAsDigits?: boolean;
   officialJackpotEstimate: string;
+  powerPlay?: boolean; // For Powerball Power Play option
+  megaplier?: boolean; // For Mega Millions Megaplier option
 }
 
 export interface UserAstralProfile {
   name: string;
-  birthDate: string; // YYYY-MM-DD
+  birthDate: string;
   zodiacSign: string;
   lifePathNumber: number;
   favoriteNumbers: number[];
   luckyCharm: string;
-  drawDate: string; // Target draw date YYYY-MM-DD
+  drawDate: string;
   weights: {
-    history: number; // 0-100
-    astrology: number; // 0-100
-    numerology: number; // 0-100
-    favorites: number; // 0-100
+    history: number;
+    astrology: number;
+    numerology: number;
+    favorites: number;
   };
 }
 
 export interface AstroInfluence {
   moonPhase: {
     name: string;
-    illumination: number; // 0-100%
+    illumination: number;
     significance: string;
     icon: string;
   };
@@ -54,7 +56,7 @@ export interface AstroInfluence {
     element: 'Fuego' | 'Tierra' | 'Aire' | 'Agua';
     luckyHarmony: string;
   };
-  celestialVibration: number; // 1-9
+  celestialVibration: number;
 }
 
 export interface NumerologyBreakdown {
@@ -82,16 +84,18 @@ export interface HistoricalDraw {
   jackpotWon?: boolean;
   verifiedLive?: boolean;
   source?: string;
+  powerPlay?: number;
+  megaplier?: number;
 }
 
 export interface PredictedTicket {
   id: string;
   mainNumbers: number[];
   extraNumbers: number[];
-  confidence: number; // e.g. 96.4%
-  astralAffinity: number; // %
-  mathematicalAffinity: number; // %
-  vibrationalHarmony: number; // %
+  confidence: number;
+  astralAffinity: number;
+  mathematicalAffinity: number;
+  vibrationalHarmony: number;
   rationale: {
     title: string;
     details: string[];

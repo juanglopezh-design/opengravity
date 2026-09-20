@@ -9,7 +9,7 @@ interface LotterySelectorProps {
 }
 
 export const LotterySelector: React.FC<LotterySelectorProps> = ({ selected, onSelect }) => {
-  const lotteries: LotteryType[] = ['euromillones', 'primitiva', 'medellin', 'nacional'];
+  const lotteries: LotteryType[] = ['euromillones', 'primitiva', 'medellin', 'nacional', 'powerball', 'megamillions'];
 
   return (
     <div className="w-full">
@@ -26,7 +26,7 @@ export const LotterySelector: React.FC<LotterySelectorProps> = ({ selected, onSe
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {lotteries.map((type) => {
           const config = LOTTERY_CONFIGS[type];
           const isSelected = selected === type;
@@ -92,6 +92,8 @@ export const LotterySelector: React.FC<LotterySelectorProps> = ({ selected, onSe
                   {config.id === 'primitiva' && '6 Números (1-49) + 1 Reintegro (0-9)'}
                   {config.id === 'medellin' && '4 Cifras (0000-9999) + Serie (000-999)'}
                   {config.id === 'nacional' && '5 Cifras (00000-99999) + Serie (1-10)'}
+                  {config.id === 'powerball' && '5 Números (1-69) + 1 Powerball (1-26)'}
+                  {config.id === 'megamillions' && '5 Números (1-70) + 1 Mega Ball (1-25)'}
                 </div>
               </div>
             </button>

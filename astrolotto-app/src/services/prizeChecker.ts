@@ -52,6 +52,10 @@ export function checkTicketPrize(
     return checkPrimitiva(mainNumbers, extraNumbers, draw);
   } else if (type === 'medellin') {
     return checkMedellin(mainNumbers, extraNumbers, draw);
+  } else if (type === 'powerball') {
+    return checkPowerball(mainNumbers, extraNumbers, draw);
+  } else if (type === 'megamillions') {
+    return checkMegaMillions(mainNumbers, extraNumbers, draw);
   } else {
     return checkNacional(mainNumbers, extraNumbers, draw);
   }
@@ -758,4 +762,112 @@ function checkNacional(
     matchedExtra: [],
     description: `Tu décimo [${userNumStr}] Serie ${userSerie} no obtuvo premio mayor, aproximación, centena, terminación ni reintegro en el sorteo auditado.`,
   };
+}
+
+function checkPowerball(
+  main: number[],
+  extra: number[],
+  draw: HistoricalDraw
+): PrizeCheckResult {
+  const matchedMain = main.filter((n) => draw.numbers.includes(n));
+  const powerballMatch = extra[0] === draw.extra[0];
+  const m = matchedMain.length;
+
+  let category = 'Sin Premio';
+  let prizeAmount = '$0';
+  let hasWon = false;
+  let description = `Tu boleto coincidio en ${m} numero(s) y ${powerballMatch ? 'si' : 'no'} coincidio el Powerball.`;
+
+  if (m === 5 && powerballMatch) {
+    category = 'JACKPOT'; prizeAmount = '$250,000,000+'; hasWon = true;
+    description = 'GANASTE EL JACKPOT de Powerball. Contacta a la loteria de tu estado de inmediato.';
+  } else if (m === 5 && !powerballMatch) {
+    category = '2° Premio'; prizeAmount = '$1,000,000'; hasWon = true;
+    description = 'Ganaste el 2° Premio de Powerball (5 numeros sin Powerball).';
+  } else if (m === 4 && powerballMatch) {
+    category = '3° Premio'; prizeAmount = '$50,000'; hasWon = true;
+    description = 'Ganaste $50,000: 4 numeros + Powerball.';
+  } else if (m === 4 && !powerballMatch) {
+    category = '4° Premio'; prizeAmount = '$100'; hasWon = true;
+    description = 'Ganaste $100: 4 numeros sin Powerball.';
+  } else if (m === 3 && powerballMatch) {
+    category = '4° Premio'; prizeAmount = '$100'; hasWon = true;
+    description = 'Ganaste $100: 3 numeros + Powerball.';
+  } else if (m === 3 && !powerballMatch) {
+    category = '5° Premio'; prizeAmount = '$7'; hasWon = true;
+    description = 'Ganaste $7: 3 numeros sin Powerball.';
+  } else if (m === 2 && powerballMatch) {
+    category = '5° Premio'; prizeAmount = '$7'; hasWon = true;
+    description = 'Ganaste $7: 2 numeros + Powerball.';
+  } else if (m === 1 && powerballMatch) {
+    category = '6° Premio'; prizeAmount = '$4'; hasWon = true;
+    description = 'Ganaste $4: 1 numero + Powerball.';
+  } else if (m === 0 && powerballMatch) {
+    category = '7° Premio'; prizeAmount = '$4'; hasWon = true;
+    description = 'Ganaste $4: solo el Powerball.';
+  } else {
+    description = `No ganaste en este sorteo. Coincidiste ${m} numero(s) sin Powerball.`;
+  }
+
+  let tierBadge: 'jackpot' | 'major' | 'medium' | 'minor' | 'refund' | 'none' = 'none';
+  if (m === 5 && powerballMatch) tierBadge = 'jackpot';
+  else if (m === 5 || (m === 4 && powerballMatch)) tierBadge = 'major';
+  else if (m === 4 || (m === 3 && powerballMatch)) tierBadge = 'medium';
+  else if (hasWon) tierBadge = 'minor';
+
+  return { hasWon, category, prizeAmount, description, matchedMain, matchedExtra: powerballMatch ? extra : [], tierBadge, isJackpot: m === 5 && powerballMatch };
+}
+
+function checkMegaMillions(
+  main: number[],
+  extra: number[],
+  draw: HistoricalDraw
+): PrizeCheckResult {
+  const matchedMain = main.filter((n) => draw.numbers.includes(n));
+  const megaBallMatch = extra[0] === draw.extra[0];
+  const m = matchedMain.length;
+
+  let category = 'Sin Premio';
+  let prizeAmount = '$0';
+  let hasWon = false;
+  let description = `Tu boleto coincidio en ${m} numero(s) y ${megaBallMatch ? 'si' : 'no'} coincidio el Mega Ball.`;
+
+  if (m === 5 && megaBallMatch) {
+    category = 'JACKPOT'; prizeAmount = '$320,000,000+'; hasWon = true;
+    description = 'GANASTE EL JACKPOT de Mega Millions. Contacta a las autoridades de loteria de tu estado.';
+  } else if (m === 5 && !megaBallMatch) {
+    category = '2° Premio'; prizeAmount = '$1,000,000'; hasWon = true;
+    description = 'Ganaste el 2° Premio de Mega Millions (5 numeros sin Mega Ball).';
+  } else if (m === 4 && megaBallMatch) {
+    category = '3° Premio'; prizeAmount = '$10,000'; hasWon = true;
+    description = 'Ganaste $10,000: 4 numeros + Mega Ball.';
+  } else if (m === 4 && !megaBallMatch) {
+    category = '4° Premio'; prizeAmount = '$500'; hasWon = true;
+    description = 'Ganaste $500: 4 numeros sin Mega Ball.';
+  } else if (m === 3 && megaBallMatch) {
+    category = '4° Premio'; prizeAmount = '$200'; hasWon = true;
+    description = 'Ganaste $200: 3 numeros + Mega Ball.';
+  } else if (m === 3 && !megaBallMatch) {
+    category = '5° Premio'; prizeAmount = '$10'; hasWon = true;
+    description = 'Ganaste $10: 3 numeros sin Mega Ball.';
+  } else if (m === 2 && megaBallMatch) {
+    category = '5° Premio'; prizeAmount = '$10'; hasWon = true;
+    description = 'Ganaste $10: 2 numeros + Mega Ball.';
+  } else if (m === 1 && megaBallMatch) {
+    category = '6° Premio'; prizeAmount = '$4'; hasWon = true;
+    description = 'Ganaste $4: 1 numero + Mega Ball.';
+  } else if (m === 0 && megaBallMatch) {
+    category = '7° Premio'; prizeAmount = '$2'; hasWon = true;
+    description = 'Ganaste $2: solo el Mega Ball.';
+  } else {
+    description = `No ganaste en este sorteo. Coincidiste ${m} numero(s) sin Mega Ball.`;
+  }
+
+  let tierBadge: 'jackpot' | 'major' | 'medium' | 'minor' | 'refund' | 'none' = 'none';
+  if (m === 5 && megaBallMatch) tierBadge = 'jackpot';
+  else if (m === 5 || (m === 4 && megaBallMatch)) tierBadge = 'major';
+  else if (m === 4 || (m === 3 && megaBallMatch)) tierBadge = 'medium';
+  else if (hasWon) tierBadge = 'minor';
+
+  return { hasWon, category, prizeAmount, description, matchedMain, matchedExtra: megaBallMatch ? extra : [], tierBadge, isJackpot: m === 5 && megaBallMatch };
 }

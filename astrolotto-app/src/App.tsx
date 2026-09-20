@@ -273,7 +273,7 @@ export const App: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               <span className="text-white font-bold tracking-wide">AstroLotto AI</span>
-              <span className="text-slate-500">v2.5 · Oráculo Cuántico de Loterías</span>
+              <span className="text-slate-500">v3.0 · Oráculo Cuántico de Loterías</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
               <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">🇪🇺 Euromillones</span>

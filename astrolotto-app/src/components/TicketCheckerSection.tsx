@@ -39,6 +39,13 @@ export const TicketCheckerSection: React.FC<TicketCheckerSectionProps> = ({
   // Nacional: 5 digits, 1 serie
   const [nacDigits, setNacDigits] = useState<string[]>(['', '', '', '', '']);
   const [nacSerie, setNacSerie] = useState<string>('1');
+  // Powerball: 5 numbers (1-69), 1 powerball (1-26)
+  const [pbMain, setPbMain] = useState<string[]>(['', '', '', '', '']);
+  const [pbBall, setPbBall] = useState<string>('');
+
+  // Mega Millions: 5 numbers (1-70), 1 mega ball (1-25)
+  const [mmMain, setMmMain] = useState<string[]>(['', '', '', '', '']);
+  const [mmBall, setMmBall] = useState<string>('');
 
   // Result state
   const [result, setResult] = useState<PrizeCheckResult | null>(null);
@@ -56,6 +63,12 @@ export const TicketCheckerSection: React.FC<TicketCheckerSectionProps> = ({
     } else if (currentLottery === 'medellin') {
       setMedDigits(targetDraw.numbers.map(String));
       setMedSerie(String(targetDraw.extra[0]).padStart(3, '0'));
+    } else if (currentLottery === 'powerball') {
+      setPbMain(targetDraw.numbers.map(String));
+      setPbBall(String(targetDraw.extra[0]));
+    } else if (currentLottery === 'megamillions') {
+      setMmMain(targetDraw.numbers.map(String));
+      setMmBall(String(targetDraw.extra[0]));
     } else {
       setNacDigits(targetDraw.numbers.map(String));
       setNacSerie(String(targetDraw.extra[0] || '1'));
@@ -91,6 +104,22 @@ export const TicketCheckerSection: React.FC<TicketCheckerSectionProps> = ({
         return;
       }
       extraNums = [s];
+    } else if (currentLottery === 'powerball') {
+      mainNums = pbMain.map((v) => parseInt(v, 10)).filter((n) => !isNaN(n));
+      const pb = parseInt(pbBall, 10);
+      if (mainNums.length !== 5 || isNaN(pb)) {
+        alert('Por favor ingresa los 5 numeros (1-69) y el Powerball (1-26).');
+        return;
+      }
+      extraNums = [pb];
+    } else if (currentLottery === 'megamillions') {
+      mainNums = mmMain.map((v) => parseInt(v, 10)).filter((n) => !isNaN(n));
+      const mb = parseInt(mmBall, 10);
+      if (mainNums.length !== 5 || isNaN(mb)) {
+        alert('Por favor ingresa los 5 numeros (1-70) y el Mega Ball (1-25).');
+        return;
+      }
+      extraNums = [mb];
     } else {
       // Nacional
       mainNums = nacDigits.map((v) => parseInt(v, 10)).filter((n) => !isNaN(n));
@@ -612,6 +641,113 @@ export const TicketCheckerSection: React.FC<TicketCheckerSectionProps> = ({
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+
+
+        {currentLottery === 'powerball' && (
+          <div className="space-y-5">
+            <div>
+              <label className="block text-xs font-mono text-red-300 mb-2.5 font-semibold">
+                Tus 5 Números Blancos (1 al 69):
+              </label>
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                {pbMain.map((val, idx) => (
+                  <input
+                    key={idx}
+                    id={`pb-main-${idx}`}
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={2}
+                    placeholder="00"
+                    value={val}
+                    onChange={(e) => {
+                      const clean = e.target.value.replace(/\D/g, '').slice(0, 2);
+                      const next = [...pbMain];
+                      next[idx] = clean;
+                      setPbMain(next);
+                      if (clean.length === 2 && idx < 4)
+                        document.getElementById(`pb-main-${idx + 1}`)?.focus();
+                      else if (clean.length === 2 && idx === 4)
+                        document.getElementById('pb-ball')?.focus();
+                    }}
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-cosmos-950/90 border border-red-400/40 text-center font-mono font-black text-xl sm:text-2xl text-white placeholder-slate-600 focus:outline-none focus:border-red-400 shrink-0 transition-all"
+                    required
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-mono text-red-400 mb-2.5 font-semibold">
+                Powerball (1 al 26):
+              </label>
+              <input
+                id="pb-ball"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                maxLength={2}
+                placeholder="PB"
+                value={pbBall}
+                onChange={(e) => setPbBall(e.target.value.replace(/\D/g, '').slice(0, 2))}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-red-950/80 border border-red-500/60 text-center font-mono font-black text-xl sm:text-2xl text-red-300 placeholder-red-400/40 focus:outline-none focus:border-red-400 shrink-0 transition-all"
+                required
+              />
+            </div>
+          </div>
+        )}
+
+        {currentLottery === 'megamillions' && (
+          <div className="space-y-5">
+            <div>
+              <label className="block text-xs font-mono text-indigo-300 mb-2.5 font-semibold">
+                Tus 5 Números Blancos (1 al 70):
+              </label>
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                {mmMain.map((val, idx) => (
+                  <input
+                    key={idx}
+                    id={`mm-main-${idx}`}
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={2}
+                    placeholder="00"
+                    value={val}
+                    onChange={(e) => {
+                      const clean = e.target.value.replace(/\D/g, '').slice(0, 2);
+                      const next = [...mmMain];
+                      next[idx] = clean;
+                      setMmMain(next);
+                      if (clean.length === 2 && idx < 4)
+                        document.getElementById(`mm-main-${idx + 1}`)?.focus();
+                      else if (clean.length === 2 && idx === 4)
+                        document.getElementById('mm-ball')?.focus();
+                    }}
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-cosmos-950/90 border border-indigo-400/40 text-center font-mono font-black text-xl sm:text-2xl text-white placeholder-slate-600 focus:outline-none focus:border-indigo-400 shrink-0 transition-all"
+                    required
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-mono text-yellow-400 mb-2.5 font-semibold">
+                Mega Ball (1 al 25):
+              </label>
+              <input
+                id="mm-ball"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                maxLength={2}
+                placeholder="MB"
+                value={mmBall}
+                onChange={(e) => setMmBall(e.target.value.replace(/\D/g, '').slice(0, 2))}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-yellow-950/80 border border-yellow-500/60 text-center font-mono font-black text-xl sm:text-2xl text-yellow-300 placeholder-yellow-400/40 focus:outline-none focus:border-yellow-400 shrink-0 transition-all"
+                required
+              />
             </div>
           </div>
         )}
