@@ -271,6 +271,17 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
 
   powerball: [
     {
+      id: 'pb-2026-12-30',
+      drawNumber: 'Draw 30/12/2026',
+      date: '2026-12-30',
+      numbers: [8, 11, 22, 30, 58],
+      extra: [10],
+      powerPlay: 3,
+      prizePool: '$ 146,000,000 USD (Jackpot)',
+      verifiedLive: true,
+      source: 'Powerball / MUSL',
+    },
+    {
       id: 'pb-2026-109',
       drawNumber: 'Draw 109/2026',
       date: '2026-09-13',
@@ -298,6 +309,16 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
     { id: 'pb-2026-094', date: '2026-08-09', numbers: [16, 27, 42, 56, 69], extra: [2], powerPlay: 2 },
   ],
   megamillions: [
+    {
+      id: 'mm-2026-12-29',
+      drawNumber: 'Draw 29/12/2026',
+      date: '2026-12-29',
+      numbers: [2, 8, 28, 52, 55],
+      extra: [5],
+      prizePool: '$ 100,000,000 USD (Jackpot)',
+      verifiedLive: true,
+      source: 'Mega Millions',
+    },
     {
       id: 'mm-2026-088',
       drawNumber: 'Draw 088/2026',
