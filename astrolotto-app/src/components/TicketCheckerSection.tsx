@@ -155,7 +155,7 @@ export const TicketCheckerSection: React.FC<TicketCheckerSectionProps> = ({
           </div>
           <div>
             <h3 className="font-display font-bold text-xl sm:text-2xl text-white flex items-center gap-2">
-              Comprobador Oficial de Boletos & Premios
+              Comprobador de Boletos & Premios
               <span className="text-xl">{config.flag}</span>
             </h3>
             <p className="text-xs text-slate-400">

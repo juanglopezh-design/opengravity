@@ -46,7 +46,7 @@ export const HistoricalStatsModal: React.FC<HistoricalStatsModalProps> = ({
               <span className="text-xl">{config.flag}</span>
             </h2>
             <p className="text-xs text-slate-400">
-              Datos extraídos de sorteos oficiales auditados para el cálculo de probabilidades.
+              Datos de sorteos registrados en la app para el cálculo de probabilidades.
             </p>
           </div>
         </div>
@@ -142,7 +142,7 @@ export const HistoricalStatsModal: React.FC<HistoricalStatsModalProps> = ({
           <div>
             <h3 className="text-sm font-display font-bold text-white mb-3 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              Últimos Resultados Oficiales Registrados
+              Últimos Resultados Registrados
             </h3>
 
             <div className="overflow-x-auto rounded-2xl border border-white/10 bg-cosmos-950/60">

@@ -17,7 +17,7 @@ export const LatestResultsWidget: React.FC<LatestResultsWidgetProps> = ({
   const [activeTab, setActiveTab] = useState<LotteryType>(currentLottery);
   const [selectedDrawIndex, setSelectedDrawIndex] = useState<number>(0);
   const [isSyncing, setIsSyncing] = useState(false);
-  const [lastSyncText, setLastSyncText] = useState('En tiempo real');
+  const [lastSyncText, setLastSyncText] = useState('Datos registrados');
 
   // Keep tab in sync with parent active lottery
   React.useEffect(() => {
@@ -100,15 +100,15 @@ export const LatestResultsWidget: React.FC<LatestResultsWidgetProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-display font-black text-lg sm:text-xl text-white tracking-wide">
-                Últimos Resultados Oficiales en Tiempo Real
+                Últimos Resultados Registrados
               </h3>
               <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30 uppercase font-bold">
                 <Radio className="w-2.5 h-2.5 animate-pulse" />
-                EN DIRECTO
+                REGISTRADO
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Datos auditados en vivo de las bancas oficiales y transmisiones de sorteos.
+              Último sorteo registrado en la app. Verifica siempre el resultado en la web oficial de la lotería.
             </p>
           </div>
         </div>
