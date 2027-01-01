@@ -1,4 +1,4 @@
-export type LotteryType = 'euromillones' | 'primitiva' | 'medellin' | 'nacional' | 'powerball' | 'megamillions';
+export type LotteryType = 'euromillones' | 'primitiva' | 'medellin' | 'nacional' | 'powerball' | 'megamillions' | 'bonoloto' | 'gordo' | 'eurodreams' | 'bogota' | 'boyaca' | 'cruzroja' | 'cundinamarca' | 'santander' | 'valle' | 'huila' | 'tolima' | 'quindio' | 'risaralda' | 'meta' | 'manizales' | 'cauca' | 'lottoamerica';
 
 export interface LotteryConfig {
   id: LotteryType;
