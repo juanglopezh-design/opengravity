@@ -9,9 +9,9 @@ interface Props {
 }
 
 const COUNTRIES: { id: string; name: string; flag: string; lotteries: LotteryType[] }[] = [
-  { id: 'es', name: 'España', flag: '🇪🇸', lotteries: ['euromillones', 'primitiva', 'nacional'] },
-  { id: 'co', name: 'Colombia', flag: '🇨🇴', lotteries: ['medellin'] },
-  { id: 'us', name: 'Estados Unidos', flag: '🇺🇸', lotteries: ['powerball', 'megamillions'] },
+  { id: 'es', name: 'España', flag: '🇪🇸', lotteries: ['euromillones', 'primitiva', 'bonoloto', 'gordo', 'eurodreams', 'nacional'] },
+  { id: 'co', name: 'Colombia', flag: '🇨🇴', lotteries: ['medellin', 'bogota', 'boyaca', 'cruzroja', 'cundinamarca', 'santander', 'valle', 'huila', 'tolima', 'quindio', 'risaralda', 'meta', 'manizales', 'cauca'] },
+  { id: 'us', name: 'Estados Unidos', flag: '🇺🇸', lotteries: ['powerball', 'megamillions', 'lottoamerica'] },
 ];
 
 export const CountrySelector: React.FC<Props> = ({ selected, onSelect }) => {
