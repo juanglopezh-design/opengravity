@@ -101,7 +101,7 @@ export const BotConsole: React.FC<BotConsoleProps> = ({ logs, isThinking }) => {
 
         {isThinking && (
           <div className="flex items-center gap-2 text-purple-400 pt-1">
-            <span className="animate-pulse">&gt; Calculando matrices de tránsitos y atrasos kármicos...</span>
+            <span className="animate-pulse">&gt; Revisando los números que más salen...</span>
             <span className="w-2 h-4 bg-purple-400 animate-pulse" />
           </div>
         )}

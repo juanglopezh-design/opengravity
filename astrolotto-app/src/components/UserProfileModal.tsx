@@ -158,7 +158,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               required
             />
             <span className="text-[11px] text-slate-400 mt-1 block">
-              Las efemérides lunares y horas planetarias se calculan en base a este día específico.
+              La Luna y tu signo se calculan según este día.
             </span>
           </div>
 
