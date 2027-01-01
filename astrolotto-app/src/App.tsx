@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { LiveHeader } from './components/LiveHeader';
-import { LotterySelector } from './components/LotterySelector';
+import { CountrySelector } from './components/CountrySelector';
 import { TicketDisplay } from './components/TicketDisplay';
 import { BotConsole } from './components/BotConsole';
 import { UserProfileModal } from './components/UserProfileModal';
@@ -119,7 +119,7 @@ export const App: React.FC = () => {
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         
         {/* Lottery Selector Grid */}
-        <LotterySelector
+        <CountrySelector
           selected={selectedLottery}
           onSelect={(type) => {
             setSelectedLottery(type);
