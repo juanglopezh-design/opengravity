@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");  const MODEL_CANDIDATES = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-2.5-flash"].filter((m, i, a): m is string => Boolean(m) && a.indexOf(m) === i);  async function generateWithFallback(prompt: string, generationConfig: Record<string, unknown>): Promise<string> {   let lastError: unknown = null;   for (const modelName of MODEL_CANDIDATES) {     try {       const model = genAI.getGenerativeModel({ model: modelName, generationConfig });       const result = await model.generateContent(prompt);       const text = result.response.text();       if (text?.trim()) return text;       lastError = new Error("Empty response from " + modelName);     } catch (error) {       console.error("Gemini model " + modelName + " failed:", error);       lastError = error;     }   }   throw lastError instanceof Error ? lastError : new Error("No Gemini model available"); }
 
 const ALLOWED_TONES = ["Profesional", "Inspirador", "Humorístico", "Directo", "Conversacional"];
 const ALLOWED_LANGUAGES = ["Español", "Inglés", "Portugués", "Francés"];
@@ -28,13 +28,6 @@ export async function generateContent(
   const safeLanguage = ALLOWED_LANGUAGES.includes(language) ? language : "Español";
   const safeType = ALLOWED_TYPES.includes(type) ? type : "Contenido general";
 
-  const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
-    generationConfig: {
-      maxOutputTokens: 2048,
-      temperature: 0.8,
-    },
-  });
 
   const systemPrompt = `Eres un experto copywriter y creador de contenido de clase mundial.
 Tu objetivo es generar contenido de alta conversión y máximo engagement.
@@ -51,9 +44,9 @@ Reglas:
   const finalPrompt = `${systemPrompt}\n\nRequerimiento del usuario:\n${prompt}`;
 
   try {
-    const result = await model.generateContent(finalPrompt);
-    const response = await result.response;
-    const text = response.text();
+    const text = await generateWithFallback(finalPrompt, { maxOutputTokens: 2048, temperature: 0.8 });
+     
+     
 
     if (!text?.trim()) {
       throw new Error("La IA no generó contenido. Inténtalo de nuevo.");
@@ -72,14 +65,6 @@ export async function repurposeContent(prompt: string, language: string = "Espa�
     throw new Error("API key no configurada");
   }
 
-  const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
-    generationConfig: {
-      maxOutputTokens: 3000,
-      temperature: 0.7,
-      responseMimeType: "application/json",
-    },
-  });
 
   const systemPrompt = `Eres un estratega de contenido omnichannel. Transforma la idea/texto del usuario en un paquete completo de 4 contenidos optimizados para diferentes plataformas.
 Idioma: ${language}
@@ -93,9 +78,9 @@ Debes responder en formato JSON estricto con las siguientes claves:
 }`;
 
   try {
-    const result = await model.generateContent(`${systemPrompt}\n\nIdea del usuario:\n${prompt}`);
-    const response = await result.response;
-    const jsonText = response.text();
+    const jsonText = await generateWithFallback(`${systemPrompt}\n\nIdea del usuario:\n${prompt}`, { maxOutputTokens: 3000, temperature: 0.7, responseMimeType: "application/json" });
+     
+     
     return JSON.parse(jsonText);
   } catch (error) {
     console.error("Error repurposing content:", error);
