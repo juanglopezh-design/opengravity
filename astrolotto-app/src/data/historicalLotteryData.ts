@@ -248,6 +248,7 @@ export const LOTTERY_CONFIGS: Record<LotteryType, LotteryConfig> = {
 // Curated authentic historical draws dataset for frequency / gap calculation
 export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
   euromillones: [
+    { id: 'euromillones-2027-01-01', drawNumber: 'Sorteo 2027-01-01', date: '2027-01-01', numbers: [3, 33, 37, 39, 45], extra: [1, 8], prizePool: '€ 25.000.000 (Bote)', verifiedLive: true, source: 'SELAE' },
     {
       id: 'em-2026-12-29',
       drawNumber: 'Sorteo 29/12/2026',
@@ -406,6 +407,7 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
   ],
 
   bonoloto: [
+    { id: 'bonoloto-2027-01-01', drawNumber: 'Sorteo 2027-01-01', date: '2027-01-01', numbers: [5, 8, 13, 36, 44, 48], extra: [1], prizePool: 'Bote variable', verifiedLive: true, source: 'SELAE', complementario: 42 },
     { id: 'bonoloto-2026-12-31', drawNumber: 'Sorteo 2026-12-31', date: '2026-12-31', numbers: [2, 5, 8, 16, 24, 33], extra: [4], prizePool: '1ª categoría: € 351.254,81', verifiedLive: true, source: 'SELAE', complementario: 17 },
   ],
   gordo: [
