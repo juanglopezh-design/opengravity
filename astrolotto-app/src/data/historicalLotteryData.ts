@@ -113,6 +113,17 @@ export const LOTTERY_CONFIGS: Record<LotteryType, LotteryConfig> = {
 export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
   euromillones: [
     {
+      id: 'em-2026-12-29',
+      drawNumber: 'Sorteo 29/12/2026',
+      date: '2026-12-29',
+      numbers: [13, 26, 35, 36, 37],
+      extra: [6, 10],
+      prizePool: '€ 17.000.000 (bote)',
+      joker: 'El Millón: JMM16468',
+      verifiedLive: true,
+      source: 'SELAE / Loterías y Apuestas del Estado',
+    },
+    {
       id: 'em-2026-073',
       drawNumber: 'Sorteo 073/2026',
       date: '2026-09-11',
@@ -141,6 +152,18 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
   ],
   primitiva: [
     {
+      id: 'pr-2026-12-31',
+      drawNumber: 'Sorteo 157/2026',
+      date: '2026-12-31',
+      numbers: [4, 17, 24, 35, 38, 49],
+      extra: [2],
+      complementario: 45,
+      prizePool: '€ 27.500.000 (bote)',
+      joker: 'Joker: 2875117',
+      verifiedLive: true,
+      source: 'SELAE / Loterías y Apuestas del Estado',
+    },
+    {
       id: 'pr-2026-109',
       drawNumber: 'Sorteo 109/2026',
       date: '2026-09-10',
@@ -164,6 +187,16 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
   ],
   medellin: [
     {
+      id: 'me-4867',
+      drawNumber: 'Sorteo 4867',
+      date: '2026-12-26',
+      numbers: [4, 6, 6, 7],
+      extra: [223],
+      prizePool: '$ 16.000.000.000 COP',
+      verifiedLive: true,
+      source: 'Lotería de Medellín',
+    },
+    {
       id: 'med-2026-4852',
       drawNumber: 'Sorteo Ordinario 4852',
       date: '2026-09-11',
@@ -186,6 +219,16 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
     { id: 'med-2026-4841', date: '2026-06-26', numbers: [9, 3, 2, 0], extra: [197] },
   ],
   nacional: [
+    {
+      id: 'na-2026-12-31',
+      drawNumber: 'Sorteo 31/12/2026',
+      date: '2026-12-31',
+      numbers: [9, 8, 6, 8, 3],
+      extra: [5, 6, 1, 9, 4],
+      prizePool: '1.er premio 98683 · 2.º 56194 · Reintegros 3, 7, 8',
+      verifiedLive: true,
+      source: 'SELAE / Loterías y Apuestas del Estado',
+    },
     {
       id: 'nac-2026-073',
       drawNumber: 'Sorteo del Sábado 73/2026',
