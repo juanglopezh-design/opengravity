@@ -2,7 +2,6 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { auth } from "@/lib/firebase";
-import { btcWalletAddress } from "@/lib/config";
 import styles from "./Pricing.module.css";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -141,7 +140,7 @@ export default function Pricing() {
         </div>
 
         <p className={styles.note}>
-          {t("pricing.note")} {btcWalletAddress}
+          {t("pricing.note")}
         </p>
       </div>
     </section>
