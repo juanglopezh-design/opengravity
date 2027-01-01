@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Wifi, WifiOff, Sparkles, Activity, Moon, BarChart2, Globe2, Smartphone } from 'lucide-react';
+import { Wifi, WifiOff, Sparkles, Activity, Moon, BarChart2, Globe2 } from 'lucide-react';
 import { networkMonitor, type NetworkStatus } from '../services/networkMonitor';
 
 interface LiveHeaderProps {
   onOpenStats: () => void;
   onOpenAstro: () => void;
   onOpenProfile: () => void;
-  onOpenMobileQr: () => void;
   userLifePath: number;
   userName: string;
 }
@@ -15,7 +14,6 @@ export const LiveHeader: React.FC<LiveHeaderProps> = ({
   onOpenStats,
   onOpenAstro,
   onOpenProfile,
-  onOpenMobileQr,
   userLifePath,
   userName,
 }) => {
@@ -58,7 +56,7 @@ export const LiveHeader: React.FC<LiveHeaderProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-400 hidden sm:block">
-              Oráculo Predictivo Cuántico · Euromillones · Primitiva · Medellín
+              España · Colombia · Estados Unidos
             </p>
           </div>
         </div>
@@ -108,14 +106,6 @@ export const LiveHeader: React.FC<LiveHeaderProps> = ({
 
         {/* Actions & User Hub */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            onClick={onOpenMobileQr}
-            title="Ver en mi Celular (Código QR)"
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 transition-all hover:border-cyan-400"
-          >
-            <Smartphone className="w-4 h-4 text-cyan-400" />
-            <span className="hidden sm:inline font-bold">Celular QR</span>
-          </button>
 
           <button
             onClick={onOpenStats}
