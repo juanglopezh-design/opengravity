@@ -90,6 +90,142 @@ export const LOTTERY_CONFIGS: Record<LotteryType, LotteryConfig> = {
     powerPlay: true,
     officialJackpotEstimate: '\$ 250,000,000 USD',
   },
+  bonoloto: {
+    id: 'bonoloto', name: 'Bonoloto', country: 'España (SELAE)', flag: '🇪🇸',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'], nextDrawText: 'Sorteos: Lunes a Sábado 21:30h CET',
+    mainNumbersCount: 6, mainRange: [1, 49],
+    extraType: 'reintegro', extraLabel: 'Reintegro', extraRange: [0, 9], extraCount: 1,
+    officialJackpotEstimate: 'Bote variable', 
+  },
+  gordo: {
+    id: 'gordo', name: 'El Gordo de la Primitiva', country: 'España (SELAE)', flag: '🇪🇸',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Domingo'], nextDrawText: 'Sorteo: Domingo 21:40h CET',
+    mainNumbersCount: 5, mainRange: [1, 54],
+    extraType: 'reintegro', extraLabel: 'Clave', extraRange: [0, 9], extraCount: 1,
+    officialJackpotEstimate: '€ 27.500.000 (bote)', 
+  },
+  eurodreams: {
+    id: 'eurodreams', name: 'EuroDreams', country: 'España (SELAE)', flag: '🇪🇸',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Lunes','Jueves'], nextDrawText: 'Sorteos: Lunes y Jueves 21:00h CET',
+    mainNumbersCount: 6, mainRange: [1, 40],
+    extraType: 'stars', extraLabel: 'Sueño', extraRange: [1, 5], extraCount: 1,
+    officialJackpotEstimate: '€ 20.000/mes x 30 años', 
+  },
+  bogota: {
+    id: 'bogota', name: 'Lotería de Bogotá', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Jueves'], nextDrawText: 'Sorteo: Jueves (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 12.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  boyaca: {
+    id: 'boyaca', name: 'Lotería de Boyacá', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Sábado'], nextDrawText: 'Sorteo: Sábado (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 15.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  cruzroja: {
+    id: 'cruzroja', name: 'Lotería de la Cruz Roja', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Martes'], nextDrawText: 'Sorteo: Martes (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 10.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  cundinamarca: {
+    id: 'cundinamarca', name: 'Lotería de Cundinamarca', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Lunes'], nextDrawText: 'Sorteo: Lunes (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 10.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  santander: {
+    id: 'santander', name: 'Lotería de Santander', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Viernes'], nextDrawText: 'Sorteo: Viernes (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 6.500 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  valle: {
+    id: 'valle', name: 'Lotería del Valle', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Miércoles'], nextDrawText: 'Sorteo: Miércoles (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 9.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  huila: {
+    id: 'huila', name: 'Lotería del Huila', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Martes'], nextDrawText: 'Sorteo: Martes (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 2.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  tolima: {
+    id: 'tolima', name: 'Lotería del Tolima', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Lunes'], nextDrawText: 'Sorteo: Lunes (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 3.500 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  quindio: {
+    id: 'quindio', name: 'Lotería del Quindío', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Jueves'], nextDrawText: 'Sorteo: Jueves (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 2.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  risaralda: {
+    id: 'risaralda', name: 'Lotería de Risaralda', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Viernes'], nextDrawText: 'Sorteo: Viernes (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 2.333 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  meta: {
+    id: 'meta', name: 'Lotería del Meta', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Miércoles'], nextDrawText: 'Sorteo: Miércoles (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 1.800 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  manizales: {
+    id: 'manizales', name: 'Lotería de Manizales', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Miércoles'], nextDrawText: 'Sorteo: Miércoles (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 3.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  cauca: {
+    id: 'cauca', name: 'Lotería del Cauca', country: 'Colombia', flag: '🇨🇴',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Sábado'], nextDrawText: 'Sorteo: Sábado (hora Colombia)',
+    mainNumbersCount: 4, mainRange: [0, 9],
+    extraType: 'serie', extraLabel: 'Serie', extraRange: [0, 999], extraCount: 1,
+    officialJackpotEstimate: '$ 8.000 millones COP', formatSerie: true, formatMainAsDigits: true,
+  },
+  lottoamerica: {
+    id: 'lottoamerica', name: 'Lotto America', country: 'Estados Unidos', flag: '🇺🇸',
+    color: 'from-amber-500 via-yellow-400 to-amber-600', accentColor: '#f59e0b',
+    drawDays: ['Lunes','Miércoles','Sábado'], nextDrawText: 'Sorteos: Lunes, Miércoles y Sábado 21:15h CT',
+    mainNumbersCount: 5, mainRange: [1, 52],
+    extraType: 'powerball', extraLabel: 'Star Ball', extraRange: [1, 10], extraCount: 1,
+    officialJackpotEstimate: '$ 6,690,000 USD', 
+  },
   megamillions: {
     id: 'megamillions',
     name: 'Mega Millions',
@@ -269,6 +405,57 @@ export const HISTORICAL_DRAWS: Record<LotteryType, HistoricalDraw[]> = {
     { id: 'nac-2026-064', date: '2026-08-13', numbers: [3, 5, 1, 9, 4], extra: [9], segundoPremio: [4, 7, 8, 2, 6], reintegros: [3, 4, 8] },
   ],
 
+  bonoloto: [
+    { id: 'bonoloto-2026-12-31', drawNumber: 'Sorteo 2026-12-31', date: '2026-12-31', numbers: [2, 5, 8, 16, 24, 33], extra: [4], prizePool: '1ª categoría: € 351.254,81', verifiedLive: true, source: 'SELAE', complementario: 17 },
+  ],
+  gordo: [
+    { id: 'gordo-2026-12-27', drawNumber: 'Sorteo 2026-12-27', date: '2026-12-27', numbers: [6, 30, 34, 36, 51], extra: [1], prizePool: 'Bote en juego € 26,7M', verifiedLive: true, source: 'SELAE' },
+  ],
+  eurodreams: [
+    { id: 'eurodreams-2026-12-31', drawNumber: 'Sorteo 2026-12-31', date: '2026-12-31', numbers: [6, 11, 12, 24, 33, 34], extra: [3], prizePool: '€ 20.000/mes x 30 años', verifiedLive: true, source: 'SELAE' },
+  ],
+  bogota: [
+    { id: 'bogota-2026-12-31', drawNumber: 'Sorteo 2026-12-31', date: '2026-12-31', numbers: [5, 1, 3, 2], extra: [207], prizePool: '$ 12.000 millones COP', verifiedLive: true, source: 'Lotería de Bogotá' },
+  ],
+  boyaca: [
+    { id: 'boyaca-2026-12-26', drawNumber: 'Sorteo 2026-12-26', date: '2026-12-26', numbers: [3, 9, 9, 6], extra: [243], prizePool: '$ 15.000 millones COP', verifiedLive: true, source: 'Lotería de Boyacá' },
+  ],
+  cruzroja: [
+    { id: 'cruzroja-2026-12-29', drawNumber: 'Sorteo 2026-12-29', date: '2026-12-29', numbers: [2, 9, 5, 1], extra: [8], prizePool: '$ 10.000 millones COP', verifiedLive: true, source: 'Lotería de la Cruz Roja' },
+  ],
+  cundinamarca: [
+    { id: 'cundinamarca-2026-12-28', drawNumber: 'Sorteo 2026-12-28', date: '2026-12-28', numbers: [2, 4, 3, 9], extra: [3], prizePool: '$ 10.000 millones COP', verifiedLive: true, source: 'Lotería de Cundinamarca' },
+  ],
+  santander: [
+    { id: 'santander-2026-12-31', drawNumber: 'Sorteo 2026-12-31', date: '2026-12-31', numbers: [3, 8, 2, 7], extra: [169], prizePool: '$ 6.500 millones COP', verifiedLive: true, source: 'Lotería de Santander' },
+  ],
+  valle: [
+    { id: 'valle-2026-12-30', drawNumber: 'Sorteo 2026-12-30', date: '2026-12-30', numbers: [5, 2, 5, 8], extra: [107], prizePool: '$ 9.000 millones COP', verifiedLive: true, source: 'Lotería del Valle' },
+  ],
+  huila: [
+    { id: 'huila-2026-12-29', drawNumber: 'Sorteo 2026-12-29', date: '2026-12-29', numbers: [8, 3, 1, 2], extra: [80], prizePool: '$ 2.000 millones COP', verifiedLive: true, source: 'Lotería del Huila' },
+  ],
+  tolima: [
+    { id: 'tolima-2026-12-28', drawNumber: 'Sorteo 2026-12-28', date: '2026-12-28', numbers: [1, 0, 1, 5], extra: [4], prizePool: '$ 3.500 millones COP', verifiedLive: true, source: 'Lotería del Tolima' },
+  ],
+  quindio: [
+    { id: 'quindio-2026-12-29', drawNumber: 'Sorteo 2026-12-29', date: '2026-12-29', numbers: [1, 4, 3, 7], extra: [129], prizePool: '$ 2.000 millones COP', verifiedLive: true, source: 'Lotería del Quindío' },
+  ],
+  risaralda: [
+    { id: 'risaralda-2026-12-31', drawNumber: 'Sorteo 2026-12-31', date: '2026-12-31', numbers: [1, 4, 0, 5], extra: [183], prizePool: '$ 2.333 millones COP', verifiedLive: true, source: 'Lotería de Risaralda' },
+  ],
+  meta: [
+    { id: 'meta-2026-12-30', drawNumber: 'Sorteo 2026-12-30', date: '2026-12-30', numbers: [6, 0, 3, 0], extra: [93], prizePool: '$ 1.800 millones COP', verifiedLive: true, source: 'Lotería del Meta' },
+  ],
+  manizales: [
+    { id: 'manizales-2026-12-30', drawNumber: 'Sorteo 2026-12-30', date: '2026-12-30', numbers: [8, 7, 1, 6], extra: [311], prizePool: '$ 3.000 millones COP', verifiedLive: true, source: 'Lotería de Manizales' },
+  ],
+  cauca: [
+    { id: 'cauca-2026-12-26', drawNumber: 'Sorteo 2026-12-26', date: '2026-12-26', numbers: [0, 0, 1, 7], extra: [81], prizePool: '$ 8.000 millones COP', verifiedLive: true, source: 'Lotería del Cauca' },
+  ],
+  lottoamerica: [
+    { id: 'lottoamerica-2026-12-30', drawNumber: 'Sorteo 2026-12-30', date: '2026-12-30', numbers: [3, 10, 14, 27, 43], extra: [3], prizePool: '$ 6,690,000 USD (Jackpot)', verifiedLive: true, source: 'Lotto America' },
+  ],
   powerball: [
     {
       id: 'pb-2026-12-30',
