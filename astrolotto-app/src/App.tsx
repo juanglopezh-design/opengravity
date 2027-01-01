@@ -7,7 +7,6 @@ import { BotConsole } from './components/BotConsole';
 import { UserProfileModal } from './components/UserProfileModal';
 import { HistoricalStatsModal } from './components/HistoricalStatsModal';
 import { AstroChartModal } from './components/AstroChartModal';
-import { MobileQrModal } from './components/MobileQrModal';
 import { LatestResultsWidget } from './components/LatestResultsWidget';
 import { TicketCheckerSection } from './components/TicketCheckerSection';
 import { LOTTERY_CONFIGS } from './data/historicalLotteryData';
@@ -59,7 +58,6 @@ export const App: React.FC = () => {
   const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
   const [isStatsOpen, setIsStatsOpen] = useState<boolean>(false);
   const [isAstroOpen, setIsAstroOpen] = useState<boolean>(false);
-  const [isMobileQrOpen, setIsMobileQrOpen] = useState<boolean>(false);
 
   // Auto-recalculate stats when lottery changes
   useEffect(() => {
@@ -112,7 +110,6 @@ export const App: React.FC = () => {
         onOpenProfile={() => setIsProfileOpen(true)}
         onOpenStats={() => setIsStatsOpen(true)}
         onOpenAstro={() => setIsAstroOpen(true)}
-        onOpenMobileQr={() => setIsMobileQrOpen(true)}
       />
 
       {/* Main Container */}
@@ -194,7 +191,7 @@ export const App: React.FC = () => {
               <Cpu className="w-3.5 h-3.5" />
               FLUJO DE PENSAMIENTO Y CÁLCULOS DEL BOT
             </span>
-            <span>Motor de Síntesis Monte Carlo Activo</span>
+            <span>Generando combinaciones</span>
           </div>
           <BotConsole logs={logs} isThinking={isGenerating} />
         </div>
@@ -215,10 +212,10 @@ export const App: React.FC = () => {
             </div>
             <div>
               <h4 className="font-display font-bold text-lg text-white">
-                Metodología del Oráculo Cuántico de AstroLotto
+                Cómo genera AstroLotto tus combinaciones
               </h4>
               <p className="text-xs text-slate-400">
-                Fusión matemática de 4 dimensiones para maximizar la afinidad vibracional y estadística.
+                Mezcla de estadística, astrología y numerología con fines de entretenimiento. Ningún método puede predecir un sorteo aleatorio.
               </p>
             </div>
           </div>
@@ -265,6 +262,28 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
+      <section className="max-w-5xl mx-auto px-4 pb-6 space-y-3">
+        <h3 className="font-display font-bold text-lg text-white">Preguntas frecuentes</h3>
+        <details className="rounded-xl bg-cosmos-900/70 border border-white/10 p-4">
+          <summary className="font-bold text-white cursor-pointer">¿AstroLotto puede predecir los números ganadores?</summary>
+          <p className="text-sm text-slate-400 mt-2">No. Los sorteos son aleatorios y ningún sistema puede predecirlos. AstroLotto genera combinaciones con estadística, astrología y numerología solo como entretenimiento.</p>
+        </details>
+        <details className="rounded-xl bg-cosmos-900/70 border border-white/10 p-4">
+          <summary className="font-bold text-white cursor-pointer">¿Dónde verifico un resultado oficial?</summary>
+          <p className="text-sm text-slate-400 mt-2">Siempre en la web oficial de cada lotería: SELAE en España, la lotería departamental en Colombia y Powerball/Mega Millions en Estados Unidos. Los resultados de esta página son informativos.</p>
+        </details>
+        <details className="rounded-xl bg-cosmos-900/70 border border-white/10 p-4">
+          <summary className="font-bold text-white cursor-pointer">¿Cada cuánto se actualizan los resultados?</summary>
+          <p className="text-sm text-slate-400 mt-2">Después de cada sorteo, con el resultado oficial publicado.</p>
+        </details>
+        <button
+          onClick={() => { if (navigator.share) { navigator.share({ title: 'AstroLotto', text: 'Resultados y combinaciones de loterías de España, Colombia y Estados Unidos', url: window.location.href }); } else { navigator.clipboard?.writeText(window.location.href); } }}
+          className="px-4 py-2 rounded-xl bg-amber-400 text-cosmos-950 text-sm font-bold"
+        >
+          Compartir AstroLotto
+        </button>
+      </section>
+
       <footer className="relative z-10 border-t border-white/10 bg-cosmos-950/95 py-8 text-center font-mono">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           
@@ -273,7 +292,7 @@ export const App: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               <span className="text-white font-bold tracking-wide">AstroLotto AI</span>
-              <span className="text-slate-500">v3.0 · Oráculo Cuántico de Loterías</span>
+              <span className="text-slate-500">AstroLotto · España, Colombia y Estados Unidos</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
               <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10">🇪🇺 Euromillones</span>
@@ -330,13 +349,6 @@ export const App: React.FC = () => {
         profile={userProfile}
       />
 
-      <MobileQrModal
-        isOpen={isMobileQrOpen}
-        onClose={() => setIsMobileQrOpen(false)}
-        localIp="192.168.1.135"
-        port={5173}
-        publicUrl="https://juanglopezh-design.github.io/opengravity/"
-      />
     </div>
   );
 };
