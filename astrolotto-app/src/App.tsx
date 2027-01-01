@@ -310,6 +310,11 @@ export const App: React.FC = () => {
         }}
       />
 
+      <footer className="max-w-5xl mx-auto px-4 pb-10 pt-2 text-center text-xs text-slate-400 space-y-1">
+        <p>AstroLotto AI es una herramienta de entretenimiento. Los sorteos son aleatorios y ningún sistema puede predecirlos ni garantizar premios.</p>
+        <p>Verifica siempre los resultados en la web oficial de cada lotería. Solo para mayores de 18 años. Juega con responsabilidad.</p>
+      </footer>
+
       <HistoricalStatsModal
         isOpen={isStatsOpen}
         onClose={() => setIsStatsOpen(false)}
