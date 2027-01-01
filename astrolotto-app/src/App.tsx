@@ -189,7 +189,7 @@ export const App: React.FC = () => {
           <div className="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
             <span className="flex items-center gap-1.5 text-purple-300">
               <Cpu className="w-3.5 h-3.5" />
-              FLUJO DE PENSAMIENTO Y CÁLCULOS DEL BOT
+              ASÍ SE CREA TU COMBINACIÓN
             </span>
             <span>Generando combinaciones</span>
           </div>
@@ -223,37 +223,37 @@ export const App: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
             <div className="p-4 rounded-2xl bg-cosmos-950/60 border border-white/5">
               <div className="font-mono text-xs font-bold text-cyan-400 mb-1">
-                1. Histórico & Frecuencia
+                1. Números que más salen
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Minimiza colisiones y analiza la campana de Gauss, atrasos kármicos (gaps) y la suma canónica promedio.
+                Mira qué números han salido más veces y cuáles llevan tiempo sin salir.
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-cosmos-950/60 border border-white/5">
               <div className="font-mono text-xs font-bold text-purple-400 mb-1">
-                2. Tránsitos Astrales
+                2. Tu signo y la Luna
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Efemérides de la fase lunar y horas planetarias del día exacto del sorteo en resonancia con el signo zodiacal.
+                Tiene en cuenta tu signo del zodiaco y la fase de la Luna el día del sorteo.
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-cosmos-950/60 border border-white/5">
               <div className="font-mono text-xs font-bold text-amber-400 mb-1">
-                3. Numerología Pitagórica
+                3. Tus números personales
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Cálculo del Sendero de Vida (Life Path) personal, día universal y octavas de números maestros (11, 22, 33).
+                Usa tu fecha de nacimiento para sacar tus números personales de la suerte.
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-cosmos-950/60 border border-white/5">
               <div className="font-mono text-xs font-bold text-rose-400 mb-1">
-                4. Entropía Personal
+                4. Tus favoritos
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Tus números favoritos integrados sin quebrar las restricciones de suma, paridad o dispersión matemática.
+                Mete tus números favoritos en la combinación sin repetirlos.
               </p>
             </div>
           </div>
